@@ -9,10 +9,10 @@ The landscape covers software. For tutorials, books, vocabularies and other lear
 
 ## How it works
 
-All vendor data lives in a single RDF file (`vendors.ttl`), which serves as the source of truth. A build script reads the Turtle file using [maplib](https://github.com/DataTreehouse/maplib), runs SPARQL queries to extract structured data, and injects the result as a JavaScript array into `index.html`.
+All vendor data lives in a single RDF file (`vendors.ttl`), which serves as the source of truth. A build script reads the Turtle file using [fastrdf](https://github.com/DataTreehouse/fastrdf), runs SPARQL queries to extract structured data, and injects the result as a JavaScript array into `index.html`.
 
 ```
-vendors.ttl  -->  build.py (maplib + SPARQL)  -->  index.html
+vendors.ttl  -->  build.py (fastrdf + SPARQL)  -->  index.html
 ```
 
 The website is fully self-contained: one HTML file, no server required.
@@ -23,7 +23,7 @@ The website is fully self-contained: one HTML file, no server required.
 | File | Purpose |
 |---|---|
 | `vendors.ttl` | RDF source of truth for all vendor data |
-| `build.py` | Build script: TTL to JS injection via maplib |
+| `build.py` | Build script: TTL to JS injection via fastrdf |
 | `index.html` | The complete single-page website |
 
 
@@ -38,7 +38,7 @@ Contributions are welcome and encouraged! Whether you want to add a missing vend
 2. Run the build to regenerate the site (it also stamps the current month into the page footer):
 
 ```bash
-pip install maplib
+pip install fastrdf
 python build.py
 ```
 
@@ -75,11 +75,11 @@ xdg-open index.html    # Linux
 To rebuild after editing `vendors.ttl`:
 
 ```bash
-pip install maplib
+pip install fastrdf
 python build.py
 ```
 
-The build script requires Python 3.10+ and maplib.
+The build script requires Python 3.10+ and fastrdf.
 
 
 ## License

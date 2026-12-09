@@ -103,7 +103,6 @@ focus:Business-glossaries  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; s
 focus:C-library  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "C library" .
 focus:CSV-JSON-XML-to-RDF  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "CSV/JSON/XML to RDF" .
 focus:Change-tracking  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "Change tracking" .
-focus:Chrontext-multi-modal  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "Chrontext (multi-modal)" .
 focus:Classification  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "Classification" .
 focus:Client-side-querying  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "Client-side querying" .
 focus:Collaborative-editing  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "Collaborative editing" .
@@ -398,6 +397,7 @@ license:Apache-2.0-MIT  a vl:License ; rdfs:label "Apache 2.0 / MIT" .
 license:BSD-2-Clause  a vl:License ; rdfs:label "BSD 2-Clause" .
 license:BSD-3-Clause  a vl:License ; rdfs:label "BSD-3-Clause" .
 license:BSL-1.1-converts-to-Apache-2.0-after-3-years  a vl:License ; rdfs:label "BSL 1.1 (converts to Apache 2.0 after 3 years)" .
+license:BSL-1.1-free-non-production-personal-education  a vl:License ; rdfs:label "BSL 1.1 (free for non-production, personal and education)" .
 license:Commercial  a vl:License ; rdfs:label "Commercial" .
 license:Commercial-Academic-license-available  a vl:License ; rdfs:label "Commercial (Academic license available)" .
 license:Commercial-Community-Edition-available  a vl:License ; rdfs:label "Commercial (Community Edition available)" .
@@ -535,7 +535,7 @@ pricingm:Free-Maestro-Edition-plus-Commercial  a vl:PricingModel ; rdfs:label "F
 pricingm:Free-with-AllegroGraph  a vl:PricingModel ; rdfs:label "Free with AllegroGraph" .
 pricingm:Open-Source  a vl:PricingModel ; rdfs:label "Open Source" .
 pricingm:Open-Source-AGPL-plus-Commercial  a vl:PricingModel ; rdfs:label "Open Source (AGPL) + Commercial" .
-pricingm:Open-Source-core-plus-Commercial-advanced-features  a vl:PricingModel ; rdfs:label "Open Source (core) + Commercial (advanced features)" .
+pricingm:Free-non-production-personal-education-plus-Commercial-production  a vl:PricingModel ; rdfs:label "Free (non-production, personal, education) + Commercial (production)" .
 pricingm:Open-Source-unmaintained-since-2020  a vl:PricingModel ; rdfs:label "Open Source (unmaintained since 2020)" .
 pricingm:Open-Source-plus-Commercial  a vl:PricingModel ; rdfs:label "Open Source + Commercial" .
 pricingm:Open-Source-plus-Commercial-Cloud  a vl:PricingModel ; rdfs:label "Open Source + Commercial Cloud" .
@@ -1371,35 +1371,44 @@ pricingm:Subscription-free-for-students-teachers-OSS  a vl:PricingModel ; rdfs:l
     vl:supportsStandard  std:SPARQL-1-1 ;
     vl:firstRelease      2014 .
 
-<maplib>  a vl:Framework ;
-    schema:name         "maplib" ;
-    schema:description  "Rust-powered Python library for building, querying, and transforming RDF knowledge graphs from Polars DataFrames using OTTR templates. In-memory or persistent disk-backed triple store. Core mapping, SPARQL, and serialization are open source (Apache 2.0). SHACL validation, Datalog reasoning, and disk mode require a separate proprietary license." ;
-    schema:url          <https://github.com/DataTreehouse/maplib> ;
+<fastrdf>  a vl:Framework ;
+    schema:name         "fastrdf" ;
+    schema:alternateName "maplib" ;
+    schema:description  "Rust-powered Python library (formerly maplib) for building, querying, validating and reasoning over RDF knowledge graphs from Polars DataFrames. Maps data with OTTR templates, Facade-X, R2RML, RML and CSVW, plus industrial connectors (OPC UA, Microsoft Fabric, Cognite Data Fusion, AVEVA PI, Siemens Insights Hub, AspenTech IP.21). SPARQL query and update with results as DataFrames, SHACL validation, Datalog/OWL RL/RDFS reasoning, SPARQL virtualisation over external sources (DuckDB, Snowflake, BigQuery, Databricks, InfluxDB), a local Explorer web UI, and in-memory, hybrid or Parquet-based disk storage. Reads and writes Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD, HDT, Jelly and CIM/XML. Business Source License 1.1 (not open source): free for evaluation, development, research, personal non-commercial use and accredited educational institutions; production use by companies and government requires a commercial licence." ;
+    schema:url          <https://www.data-treehouse.com/> ;
     vl:subcategory      subcat:Python-Rust-Library-plus-Triple-Store-disk-mode ;
     vl:language          lang:Python ;
     vl:language          lang:Rust ;
-    vl:license           license:Apache-2.0 ;
-    vl:pricing           pricingm:Open-Source-core-plus-Commercial-advanced-features ;
-    vl:github            <https://github.com/DataTreehouse/maplib> ;
-    vl:logoHint          "maplib DataTreehouse logo" ;
-    vl:logoUrl           <https://github.com/DataTreehouse.png?size=64> ;
+    vl:license           license:BSL-1.1-free-non-production-personal-education ;
+    vl:pricing           pricingm:Free-non-production-personal-education-plus-Commercial-production ;
+    vl:github            <https://github.com/DataTreehouse/fastrdf> ;
+    vl:logoHint          "fastrdf logo" ;
+    vl:logoUrl           <https://veleda.github.io/rdf-vendor-landscape/logos/fastrdf.png> ;
     vl:hasDemo           true ;
     vl:demoUrl           <https://vimeo.com/1189459767?fl=pl&fe=cm> ;
     vl:hasBenchmark      true ;
-    vl:speedNote         "Very fast - Rust core with Polars/Arrow gives near-native I/O and sub-second SPARQL on millions of triples" ;
-    vl:scaleNote         "In-memory by default (bounded by RAM), but disk mode handles billions of triples for larger-than-memory datasets" ;
+    vl:speedNote         "Very fast - Rust core on Apache Arrow/Polars gives near-native I/O and sub-second SPARQL on millions of triples" ;
+    vl:scaleNote         "About 100 million triples in 16 GB RAM in memory; hybrid and Parquet-based disk storage for larger-than-memory graphs" ;
     vl:region            region:Europe ;
     vl:country           country:Norway ;
-    vl:focusArea         focus:Chrontext-multi-modal ;
+    vl:focusArea         focus:Data-exploration ;
+    vl:focusArea         focus:Data-virtualization ;
     vl:focusArea         focus:DataFrame-to-RDF ;
     vl:focusArea         focus:Datalog-reasoning ;
     vl:focusArea         focus:Knowledge-graph-construction ;
     vl:focusArea         focus:OTTR-templates ;
+    vl:focusArea         focus:OWL-RDFS-reasoning ;
+    vl:focusArea         focus:R2RML-RML ;
     vl:focusArea         focus:SHACL-validation ;
     vl:focusArea         focus:SPARQL ;
     vl:focusArea         focus:Triple-store ;
+    vl:supportsStandard  std:CSVW ;
     vl:supportsStandard  std:Datalog ;
+    vl:supportsStandard  std:JSON-LD ;
+    vl:supportsStandard  std:OWL-2 ;
+    vl:supportsStandard  std:R2RML ;
     vl:supportsStandard  std:RDF-1-1 ;
+    vl:supportsStandard  std:RML ;
     vl:supportsStandard  std:SHACL ;
     vl:supportsStandard  std:SPARQL-1-1 ;
     vl:firstRelease      2023 .

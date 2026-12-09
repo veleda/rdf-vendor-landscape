@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build step: reads vendors.ttl (the RDF source of truth) via maplib,
+Build step: reads vendors.ttl (the RDF source of truth) via fastrdf,
 reconstructs the VENDORS JS array, and injects it into index.html.
 
 Usage:
@@ -9,7 +9,10 @@ Usage:
 """
 
 import json, re, sys, pathlib, datetime
-from maplib import Model
+try:
+    from fastrdf import Model
+except ImportError:  # fastrdf (formerly maplib) not yet released on PyPI
+    from maplib import Model
 
 HERE = pathlib.Path(__file__).parent
 TTL_PATH  = HERE / "vendors.ttl"
@@ -32,7 +35,7 @@ CLASS_TO_CATEGORY = {
 
 
 def strip_iri(val):
-    """Strip <> brackets from IRI strings returned by maplib."""
+    """Strip <> brackets from IRI strings returned by fastrdf."""
     if val and isinstance(val, str) and val.startswith("<") and val.endswith(">"):
         return val[1:-1]
     return val

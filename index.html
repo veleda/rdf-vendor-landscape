@@ -474,7 +474,7 @@
   <p>A practical approach: <span class="highlight">keep your ontology and data in RDF, OWL and SHACL, and generate OKF, Ossie or vendor formats from it</span> for the tools that want them. If the vendor format changes or disappears, you regenerate it; your knowledge stays where it was.</p>
   </details>
 
-  <p>Here is what makes the RDF ecosystem fundamentally different: <span class="highlight">your data flows seamlessly between any of the tools below.</span> A knowledge graph built in maplib can be queried in GraphDB, validated with pySHACL, visualized in WebVOWL, and served through Fuseki - without a single format conversion or migration script. RDF is a shared data model, not a product. You own your knowledge graph, not the vendor. Switch databases, swap query engines, combine libraries - your triples remain the same. This is interoperability by design, and it means zero vendor lock-in.</p>
+  <p>Here is what makes the RDF ecosystem fundamentally different: <span class="highlight">your data flows seamlessly between any of the tools below.</span> A knowledge graph built in fastrdf can be queried in GraphDB, validated with pySHACL, visualized in WebVOWL, and served through Fuseki - without a single format conversion or migration script. RDF is a shared data model, not a product. You own your knowledge graph, not the vendor. Switch databases, swap query engines, combine libraries - your triples remain the same. This is interoperability by design, and it means zero vendor lock-in.</p>
   <p>Below is the comprehensive landscape of databases, frameworks, and tools that support this open, machine-readable, interoperable approach to knowledge graphs. Looking for tutorials, books, vocabularies and other learning material rather than software? The community-maintained <a href="https://github.com/semantalytics/awesome-semantic-web" target="_blank" rel="noopener">Awesome Semantic Web</a> list covers that.</p>
 </div>
 
@@ -813,7 +813,7 @@ const RADIAL_MATCHERS = {
     (hasCat(v, 'tool') && /knowledge graph platform/i.test(v.subcategory)) ||
     hasFocus(v, /^knowledge graph (platform|construction)/i),
   // Frameworks by function
-  'Full-stack toolkits': v => hasCat(v, 'framework') && /^(Apache Jena|Eclipse RDF4J|rdflib|maplib|dotNetRDF|Redland \(librdf\)|Sophia)$/i.test(v.name),
+  'Full-stack toolkits': v => hasCat(v, 'framework') && /^(Apache Jena|Eclipse RDF4J|rdflib|fastrdf|dotNetRDF|Redland \(librdf\)|Sophia)$/i.test(v.name),
   'Lightweight libraries': v => hasCat(v, 'framework') && /^(RDFSharp|Owlready2|ARC2|EasyRdf|rdf-ext|Apache Commons RDF|Oxigraph)$/i.test(v.name),
   'Parsers & formats': v => hasCat(v, 'framework') && /^(Raptor|N3\.js|jsonld\.js|Titanium JSON-LD|HDT \(Header-Dictionary-Triples\)|Jelly|graphy\.js)$/i.test(v.name),
   'Specialized': v => hasCat(v, 'framework') && /^(pySHACL|TopBraid SHACL API|Comunica|Morph-KGC)$/i.test(v.name),
