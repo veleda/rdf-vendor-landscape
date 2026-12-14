@@ -318,6 +318,7 @@ focus:UML-diagrams  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:pre
 focus:URI-dereferencing  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "URI dereferencing" .
 focus:VOWL-notation  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "VOWL notation" .
 focus:Validation  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "Validation" .
+focus:Requirements-management  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "Requirements management" .
 focus:Version-control  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "Version control" .
 focus:Virtual-graphs  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "Virtual graphs" .
 focus:Virtual-knowledge-graph  a skos:Concept ; skos:inScheme vl:FocusAreaScheme ; skos:prefLabel "Virtual knowledge graph" .
@@ -512,6 +513,7 @@ subcat:Virtual-Knowledge-Graph-SQL-Semantic-Layer  a skos:Concept ; skos:inSchem
 subcat:YARRRML-Editor  a skos:Concept ; skos:inScheme vl:SubcategoryScheme ; skos:prefLabel "YARRRML Editor" .
 subcat:binary-RDF-serialization  a skos:Concept ; skos:inScheme vl:SubcategoryScheme ; skos:prefLabel "binary RDF serialization" .
 subcat:data-catalog-knowledge-graph-platform  a skos:Concept ; skos:inScheme vl:SubcategoryScheme ; skos:prefLabel "data catalog / knowledge graph platform" .
+subcat:Ontology-and-Requirements-Management  a skos:Concept ; skos:inScheme vl:SubcategoryScheme ; skos:prefLabel "Ontology & Requirements Management" .
 subcat:no-code-app-builder  a skos:Concept ; skos:inScheme vl:SubcategoryScheme ; skos:prefLabel "no-code app builder" .
 
 # -- Pricing models ----------------------------------------------------
@@ -1343,6 +1345,55 @@ pricingm:Subscription-free-for-students-teachers-OSS  a vl:PricingModel ; rdfs:l
     vl:supportsStandard  std:RDF-1-1 ;
     vl:supportsStandard  std:SPARQL-1-1 ;
     vl:firstRelease      2024 .
+
+<Laces-Apps>  a vl:Tool ;
+    schema:name         "Laces Apps" ;
+    schema:description  "Web-based suite of use-case-specific Linked Data apps for blueprints, ontologies, requirement libraries and product catalogues" ;
+    schema:url          <https://laceshub.com/> ;
+    vl:subcategory      subcat:Ontology-and-Requirements-Management ;
+    vl:language          lang:Web ;
+    vl:license           license:Commercial-SaaS ;
+    vl:pricing           pricingm:Commercial-contact-for-pricing ;
+    vl:logoHint          "Laces Semmtech logo" ;
+    vl:logoUrl           <https://www.google.com/s2/favicons?domain=laceshub.com&sz=64> ;
+    vl:hasDemo           false ;
+    vl:hasBenchmark      false ;
+    vl:speedNote         "Interactive modelling application; data is published to Laces Data Platform for querying" ;
+    vl:scaleNote         "One instance per organization with multiple library and project workspaces" ;
+    vl:region            region:Europe ;
+    vl:country           country:Netherlands ;
+    vl:focusArea         focus:Collaborative-editing ;
+    vl:focusArea         focus:Ontology-editing ;
+    vl:focusArea         focus:Requirements-management ;
+    vl:focusArea         focus:SHACL-validation ;
+    vl:supportsStandard  std:OWL-2 ;
+    vl:supportsStandard  std:RDF-1-1 ;
+    vl:supportsStandard  std:SHACL .
+
+<Laces-Data-Platform>  a vl:Tool ;
+    schema:name         "Laces Data Platform" ;
+    schema:description  "Hosted platform to publish, share and query Linked Data in versioned RDF publications, with access control, SPARQL and a REST API" ;
+    schema:url          <https://laceshub.com/> ;
+    vl:subcategory      subcat:Linked-Data-Platform ;
+    vl:language          lang:Web ;
+    vl:license           license:Commercial-SaaS ;
+    vl:pricing           pricingm:Commercial-contact-for-pricing ;
+    vl:logoHint          "Laces Data Platform Semmtech logo" ;
+    vl:logoUrl           <https://www.google.com/s2/favicons?domain=laceshub.com&sz=64> ;
+    vl:hasDemo           false ;
+    vl:hasBenchmark      false ;
+    vl:speedNote         "SPARQL SELECT and CONSTRUCT per publication or across several publications; results as JSON, CSV, XML or TSV" ;
+    vl:scaleNote         "Multi-organization hosting with groups, subgroups, repositories and versioned publications" ;
+    vl:region            region:Europe ;
+    vl:country           country:Netherlands ;
+    vl:focusArea         focus:Data-publishing ;
+    vl:focusArea         focus:Linked-Data-publishing ;
+    vl:focusArea         focus:SPARQL-server ;
+    vl:focusArea         focus:Version-control ;
+    vl:supportsStandard  std:JSON-LD ;
+    vl:supportsStandard  std:N3 ;
+    vl:supportsStandard  std:RDF-1-1 ;
+    vl:supportsStandard  std:SPARQL-1-1 .
 
 <Linked-Data-Fragments-Server>  a vl:Tool ;
     schema:name         "Linked Data Fragments Server" ;
